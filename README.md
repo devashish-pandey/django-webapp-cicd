@@ -1,66 +1,74 @@
-🚀 Three-Tier NotesApp – DevOps CI/CD Project
+🚀 Three-Tier NotesApp | Docker | Jenkins | AWS EC2
 
-A containerized Notes Application built using Python Django, MySQL, Docker, Nginx, and Jenkins, deployed on an AWS EC2 instance using a CI/CD pipeline.
+A DevOps implementation of the Django Notes Application originally developed by LondheShubham153.
 
-This project demonstrates the implementation of a three-tier architecture and DevOps automation practices.
+I worked on containerizing the application, configuring Docker Compose, resolving deployment issues, and hosting the application on an AWS EC2 Ubuntu instance.
+
+This project demonstrates practical experience with Docker, Nginx, MySQL, Jenkins, GitHub, and AWS.
 
 📌 Project Overview
 
-The Three-Tier NotesApp is a web-based application that allows users to create, manage, and store notes.
+The original application is a Django-based Notes App.
 
-The application is deployed using Docker containers, with Nginx acting as a reverse proxy, Django handling application logic, and MySQL managing the database.
+My contribution focused on its DevOps implementation, including:
 
-The project also integrates Jenkins for Continuous Integration and Continuous Deployment (CI/CD).
-
-🏗️ Architecture
+Creating and configuring Docker containers.
+Configuring Docker Compose for multi-container deployment.
+Integrating MySQL as the database service.
+Configuring Nginx as a reverse proxy.
+Troubleshooting Docker networking and container startup issues.
+Resolving Linux permissions and Docker socket permission issues.
+Configuring Jenkins for CI/CD.
+Deploying and hosting the application on AWS EC2.
+🏗️ Application Architecture
 text
-              USER
-                |
-                v
-          AWS EC2 INSTANCE
-                |
-                v
-          NGINX (Port 80)
-          Reverse Proxy
-                |
-                v
-        DJANGO APPLICATION
-          (Port 8000)
-                |
-                v
-           MYSQL DATABASE
-            (Port 3306)
+                  USER
+                    |
+                    v
+              AWS EC2 SERVER
+                    |
+                    v
+                NGINX
+              Port 80
+                    |
+                    v
+             DJANGO APPLICATION
+               Port 8000
+                    |
+                    v
+                MYSQL DB
+               Port 3306
 
------------------------------------
-        CI/CD PIPELINE
 
-       GitHub Repository
-                |
-                v
-             Jenkins
-                |
-                v
-          Docker Build
-                |
-                v
-           DockerHub
-                |
-                v
-         AWS EC2 Deployment
+             CI/CD WORKFLOW
 
-🛠️ Technologies Used
+                 GITHUB
+                    |
+                    v
+                 JENKINS
+                    |
+                    v
+              DOCKER BUILD
+                    |
+                    v
+                DOCKERHUB
+                    |
+                    v
+              AWS EC2 DEPLOYMENT
+
+🛠️ Technologies & Tools
 Technology	Purpose
-Python	Programming Language
+Python	Application Language
 Django	Backend Framework
 MySQL	Database
 Docker	Containerization
-Docker Compose	Container Orchestration
+Docker Compose	Multi-container Management
 Nginx	Reverse Proxy
-Jenkins	CI/CD Automation
+Jenkins	CI/CD
 Git & GitHub	Version Control
-DockerHub	Docker Image Registry
+DockerHub	Image Registry
 AWS EC2	Cloud Hosting
-Linux Ubuntu	Operating System
+Ubuntu Linux	Server Operating System
 📂 Project Structure
 text
 Three-tier-notesapp/
@@ -70,122 +78,96 @@ Three-tier-notesapp/
 ├── notesapp/
 ├── nginx/
 │
-├── staticfiles/
 ├── Dockerfile
 ├── docker-compose.yml
 ├── Jenkinsfile
-├── Procfile
 ├── requirements.txt
 ├── manage.py
+├── Procfile
 ├── README.md
 └── .gitignore
 
-⚙️ Application Setup
-1. Clone the Repository
-bash
-git clone https://github.com/devashish-pandey/Three-tier-notesapp.git
+🐳 Docker Implementation
 
-cd Three-tier-notesapp
+Created a Dockerfile to containerize the Django application.
 
-2. Configure Environment Variables
+Configured Docker Compose to manage three services:
 
-Create a .env file in the project root.
-
-Configure the database credentials and Django settings according to your application configuration.
-
-Example:
-
-env
-DB_NAME=test_db
-DB_USER=root
-DB_PASSWORD=your_password
-DB_HOST=mysql
-DB_PORT=3306
-
-
-Note: Adjust variable names to match your Django settings. Never commit .env or production credentials to GitHub.
-
-3. Build and Start Containers
+Nginx: Handles incoming HTTP traffic and forwards requests to Django.
+Django: Runs the application using Gunicorn.
+MySQL: Stores application data using persistent Docker volumes.
+Start the application
 bash
 docker compose up -d --build
 
-4. Check Running Containers
+Check running containers
 bash
 docker ps
 
-5. Check Application Logs
+View container logs
 bash
 docker compose logs -f
 
-6. Stop Containers
+Stop containers
 bash
 docker compose down
 
-🐳 Docker Configuration
-
-The application uses Docker to containerize the services.
-
-Services include:
-
-Nginx: Handles incoming HTTP requests and forwards them to Django.
-Django: Runs the backend application using Gunicorn.
-MySQL: Stores application data persistently using Docker volumes.
 🔄 Jenkins CI/CD Pipeline
 
-Jenkins automates the application's build and deployment process.
+Configured a Jenkins pipeline using a Jenkinsfile.
 
 Pipeline stages:
 
-Git Checkout: Retrieves source code from GitHub.
-Build: Builds the Docker image.
-Test: Performs application testing.
-Push to DockerHub: Uploads the Docker image to DockerHub.
-Deploy: Deploys the latest application version on AWS EC2.
-☁️ AWS Deployment
+Git Checkout
+Docker Image Build
+Application Testing
+Push Docker Image to DockerHub
+Deployment
 
-The application is hosted on an AWS EC2 Ubuntu instance.
+The pipeline integrates GitHub, Jenkins, and Docker to automate the application delivery process.
 
-Deployment components:
+☁️ AWS EC2 Deployment
 
-EC2 instance for hosting.
-Docker Engine for running containers.
-Docker Compose for managing services.
-Nginx for reverse proxy configuration.
-Jenkins for CI/CD automation.
-🔐 Security Considerations
-Environment variables are used for sensitive configuration.
-Database credentials should not be committed to GitHub.
-Production deployments should use secure passwords.
-Restrict database access to trusted services.
-Use HTTPS with an SSL certificate for production.
-📸 Application Screenshots
+Hosted the containerized application on an AWS EC2 Ubuntu instance.
 
-Add your application screenshots here.
+Deployment tasks included:
 
-text
-screenshots/
-├── home.png
-├── login.png
-├── dashboard.png
-└── jenkins-pipeline.png
+Configuring the Ubuntu server.
+Installing and configuring Docker.
+Deploying services using Docker Compose.
+Configuring Nginx.
+Troubleshooting container connectivity.
+Fixing MySQL container startup issues caused by insufficient server memory.
+Resolving Jenkins Docker socket permissions.
+Fixing Git repository ownership and permission issues.
+Successfully hosting the application.
+🧰 Issues Resolved During Deployment
 
-🎯 Key Learning Outcomes
-Implemented a three-tier application architecture.
-Containerized Django and MySQL using Docker.
-Configured Nginx as a reverse proxy.
-Used Docker Compose to manage multiple containers.
-Integrated GitHub with Jenkins.
-Implemented CI/CD pipeline automation.
-Deployed a containerized application on AWS EC2.
-Managed application configuration using environment variables.
-👨‍💻 Author
+Some practical issues encountered and resolved:
 
-Devashish Pandey
+Issue	Resolution
+Docker socket permission denied	Fixed Jenkins Docker permissions
+MySQL container exiting	Investigated OOM kills and server memory
+Django unable to resolve MySQL host	Fixed Docker Compose networking and service availability
+Jenkins pipeline failure	Troubleshot Docker build permissions
+Git permission denied	Corrected workspace ownership
+Container startup problems	Configured and verified service health checks
+🎯 Skills Demonstrated
+Docker image creation and containerization.
+Docker Compose multi-container orchestration.
+Nginx reverse proxy configuration.
+MySQL container management and persistent volumes.
+Jenkins pipeline configuration.
+GitHub repository management.
+Linux administration and troubleshooting.
+AWS EC2 deployment and hosting.
+CI/CD concepts and implementation.
+👨‍💻 DevOps Implementation
 
-GitHub: @devashish-pandey
+DevOps Implementation & Deployment: Devashish Pandey
 
-Project Repository: Three-tier-notesapp
+Original Application: LondheShubham153/django-notes-app
 
-⭐ If you find this project useful, consider giving it a star!
+My DevOps Repository: Three-tier-notesapp
 
-Built with ❤️ using Django and DevOps tools.
+⭐ If you find my DevOps implementation useful, feel free to explore the repository!
