@@ -1,173 +1,194 @@
-Three-Tier NotesApp | Docker | Jenkins | AWS EC2
+Three-Tier NotesApp | End-to-End DevOps CI/CD Project
 
-A DevOps implementation of the Django Notes Application originally developed by LondheShubham153.
+A Django-based Notes Application originally developed by LondheShubham153, containerized, deployed, and automated using Docker, Docker Compose, Jenkins, GitHub Webhooks, DockerHub, and AWS EC2.
 
-I worked on containerizing the application, configuring Docker Compose, resolving deployment issues, and hosting the application on an AWS EC2 Ubuntu instance.
+My contribution: Docker containerization, Docker Compose configuration, Nginx integration, troubleshooting, AWS EC2 hosting, and fully automated CI/CD pipeline implementation.
 
-This project demonstrates practical experience with Docker, Nginx, MySQL, Jenkins, GitHub, and AWS.
-
-📌 Project Overview
-
-The original application is a Django-based Notes App.
-
-My contribution focused on its DevOps implementation, including:
-
-Creating and configuring Docker containers.
-Configuring Docker Compose for multi-container deployment.
-Integrating MySQL as the database service.
-Configuring Nginx as a reverse proxy.
-Troubleshooting Docker networking and container startup issues.
-Resolving Linux permissions and Docker socket permission issues.
-Configuring Jenkins for CI/CD.
-Deploying and hosting the application on AWS EC2.
-🏗️ Application Architecture
+🏗️ Project Architecture
 text
-                  USER
-                    |
-                    v
-              AWS EC2 SERVER
-                    |
-                    v
-                NGINX
-              Port 80
-                    |
-                    v
-             DJANGO APPLICATION
-               Port 8000
-                    |
-                    v
-                MYSQL DB
-               Port 3306
+                 DEVELOPER
+                     |
+                     v
+                GITHUB REPO
+                     |
+                     |
+              GITHUB WEBHOOK
+                     |
+                     v
+                  JENKINS
+             Declarative Pipeline
+                     |
+          +----------+----------+
+          |          |          |
+          v          v          v
+       BUILD       TEST      PUSH TO
+                              DOCKERHUB
+                                 |
+                                 v
+                              DEPLOY
+                                 |
+                                 v
+                             AWS EC2
+                                 |
+                                 v
+                              NGINX
+                                 |
+                                 v
+                           DJANGO APP
+                                 |
+                                 v
+                              MYSQL
 
-
-             CI/CD WORKFLOW
-
-                 GITHUB
-                    |
-                    v
-                 JENKINS
-                    |
-                    v
-              DOCKER BUILD
-                    |
-                    v
-                DOCKERHUB
-                    |
-                    v
-              AWS EC2 DEPLOYMENT
-
-🛠️ Technologies & Tools
+⚙️ Technologies Used
 Technology	Purpose
-Python	Application Language
-Django	Backend Framework
+Django	Backend Application
+Python	Programming Language
 MySQL	Database
 Docker	Containerization
 Docker Compose	Multi-container Management
 Nginx	Reverse Proxy
-Jenkins	CI/CD
-Git & GitHub	Version Control
-DockerHub	Image Registry
+Jenkins	CI/CD Automation
+GitHub	Source Code Management
+GitHub Webhooks	Automatic Pipeline Trigger
+DockerHub	Docker Image Registry
 AWS EC2	Cloud Hosting
 Ubuntu Linux	Server Operating System
-📂 Project Structure
+Git	Version Control
+🔄 Fully Automated CI/CD Pipeline
+
+Implemented an end-to-end CI/CD pipeline using Jenkins Declarative Pipeline and GitHub Webhooks.
+
+The deployment process is fully automated. No manual Jenkins build trigger is required after a GitHub push.
+
+How It Works
+Developer makes changes to the application.
+Developer commits and pushes changes to GitHub.
+GitHub Webhook automatically notifies Jenkins.
+Jenkins automatically triggers the pipeline.
+Jenkins checks out the latest source code.
+Docker image is built.
+Application tests are executed.
+Docker image is pushed to DockerHub.
+Latest application version is deployed on AWS EC2.
+Jenkins Pipeline Stages
+
+The Jenkins Declarative Pipeline consists of the following stages:
+
+Stage	Description
+Declarative: Checkout SCM	Retrieves source code
+Git Checkout	Checks out application code
+Build	Builds Docker image
+Test	Executes application tests
+Push to DockerHub	Publishes Docker image
+Deploy	Deploys the updated application
+🔥 Automated Deployment Workflow
 text
-Three-tier-notesapp/
-│
-├── api/
-├── mynotes/
-├── notesapp/
-├── nginx/
-│
-├── Dockerfile
-├── docker-compose.yml
-├── Jenkinsfile
-├── requirements.txt
-├── manage.py
-├── Procfile
-├── README.md
-└── .gitignore
+Edit Code on GitHub
+        |
+        v
+GitHub Webhook Trigger
+        |
+        v
+Jenkins Pipeline Starts Automatically
+        |
+        v
+Declarative: Checkout SCM
+        |
+        v
+Git Checkout
+        |
+        v
+Build
+        |
+        v
+Test
+        |
+        v
+Push to DockerHub
+        |
+        v
+Deploy on AWS EC2
+        |
+        v
+Application Updated
 
 🐳 Docker Implementation
 
-Created a Dockerfile to containerize the Django application.
+Containerized the Django application and configured Docker Compose to manage multiple services.
 
-Configured Docker Compose to manage three services:
+Services:
 
-Nginx: Handles incoming HTTP traffic and forwards requests to Django.
-Django: Runs the application using Gunicorn.
-MySQL: Stores application data using persistent Docker volumes.
-Start the application
+Nginx: Reverse proxy for incoming HTTP requests.
+Django: Backend application running with Gunicorn.
+MySQL: Database with persistent Docker volume.
+
+Start the application:
+
 bash
 docker compose up -d --build
 
-Check running containers
+
+Check containers:
+
 bash
 docker ps
 
-View container logs
+
+View logs:
+
 bash
 docker compose logs -f
 
-Stop containers
+
+Stop containers:
+
 bash
 docker compose down
 
-🔄 Jenkins CI/CD Pipeline
-
-Configured a Jenkins pipeline using a Jenkinsfile.
-
-Pipeline stages:
-
-Git Checkout
-Docker Image Build
-Application Testing
-Push Docker Image to DockerHub
-Deployment
-
-The pipeline integrates GitHub, Jenkins, and Docker to automate the application delivery process.
-
 ☁️ AWS EC2 Deployment
 
-Hosted the containerized application on an AWS EC2 Ubuntu instance.
+Deployed and hosted the application on an AWS EC2 Ubuntu instance.
 
-Deployment tasks included:
+Implementation includes:
 
-Configuring the Ubuntu server.
-Installing and configuring Docker.
-Deploying services using Docker Compose.
-Configuring Nginx.
-Troubleshooting container connectivity.
-Fixing MySQL container startup issues caused by insufficient server memory.
-Resolving Jenkins Docker socket permissions.
-Fixing Git repository ownership and permission issues.
-Successfully hosting the application.
-🧰 Issues Resolved During Deployment
+Ubuntu server configuration.
+Docker Engine installation.
+Docker Compose configuration.
+Jenkins setup and integration.
+Nginx reverse proxy configuration.
+MySQL database container.
+GitHub Webhook integration.
+Automated application deployment.
+🧰 Real-World Issues Troubleshot
 
-Some practical issues encountered and resolved:
+During implementation, several practical DevOps issues were encountered and resolved:
 
-Issue	Resolution
-Docker socket permission denied	Fixed Jenkins Docker permissions
-MySQL container exiting	Investigated OOM kills and server memory
-Django unable to resolve MySQL host	Fixed Docker Compose networking and service availability
-Jenkins pipeline failure	Troubleshot Docker build permissions
-Git permission denied	Corrected workspace ownership
-Container startup problems	Configured and verified service health checks
-🎯 Skills Demonstrated
+Docker socket permission denied in Jenkins.
+Jenkins user permissions and workspace ownership.
+MySQL container crashes caused by insufficient EC2 memory.
+Django database connectivity and Docker networking.
+Container startup and health-check issues.
+Git repository permission errors.
+Jenkins pipeline execution and deployment troubleshooting.
+🎯 Key Learnings
 Docker image creation and containerization.
 Docker Compose multi-container orchestration.
+Jenkins Declarative Pipeline.
+GitHub Webhook integration.
+Fully automated CI/CD implementation.
+DockerHub image publishing.
+AWS EC2 deployment.
 Nginx reverse proxy configuration.
-MySQL container management and persistent volumes.
-Jenkins pipeline configuration.
-GitHub repository management.
 Linux administration and troubleshooting.
-AWS EC2 deployment and hosting.
-CI/CD concepts and implementation.
-👨‍💻 DevOps Implementation
+End-to-end DevOps workflow implementation.
+👨‍💻 Project Credits
 
 DevOps Implementation & Deployment: Devashish Pandey
 
-Original Application: LondheShubham153/django-notes-app
+Original Application Developer: LondheShubham153
 
-My DevOps Repository: Three-tier-notesapp
+My GitHub Repository: Three-tier-notesapp
 
-⭐ If you find my DevOps implementation useful, feel free to explore the repository!
+⭐ If you find this project useful, feel free to explore the repository!
+
+Built with ❤️ and automated with DevOps tools.
