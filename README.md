@@ -1,4 +1,4 @@
-🚀 Three-Tier NotesApp | Docker | Jenkins | AWS EC2
+Three-Tier NotesApp | Docker | Jenkins | AWS EC2
 
 A DevOps implementation of the Django Notes Application originally developed by LondheShubham153.
 
